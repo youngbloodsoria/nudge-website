@@ -1,14 +1,22 @@
 "use client";
 
-import Image from "next/image";
+import { BarChart3, Brain, CircleDollarSign, Code2, HeartHandshake, Target, Users, Workflow, type LucideIcon } from "lucide-react";
 import { useState } from "react";
-import handIcon from "../assets/nudge-hand.png";
-import { expertiseNodes } from "../data/homepage";
 import { ButtonLink } from "./ButtonLink";
 
+const constellationNodes: { label: string; icon: LucideIcon }[] = [
+  { label: "Finance", icon: CircleDollarSign },
+  { label: "Operations", icon: Workflow },
+  { label: "Technology", icon: Code2 },
+  { label: "Revenue", icon: BarChart3 },
+  { label: "Analytics", icon: Brain },
+  { label: "People", icon: Users },
+  { label: "Strategy", icon: Target },
+  { label: "Customer", icon: HeartHandshake },
+];
+
 export function ExpertiseNetwork() {
-  const [active, setActive] = useState(0);
-  const activeNode = expertiseNodes[active];
+  const [active, setActive] = useState<number | null>(null);
 
   return (
     <section id="expertise" className="expertise-section dark-section">
@@ -16,29 +24,29 @@ export function ExpertiseNetwork() {
         <div className="section-copy">
           <p className="eyebrow">Deep Expertise. Real Experience.</p>
           <h2>
-            A network of operators
+            The right expertise.
             <br />
-            who&apos;ve done the work.
+            Exactly when you need it.
           </h2>
-          <p>Our subject matter experts bring real-world experience across every critical part of your business.</p>
+          <p>We bring together operators who&apos;ve built, fixed, and scaled real businesses.</p>
           <ButtonLink href="#contact" variant="secondary">
             Explore Our Expertise
           </ButtonLink>
         </div>
 
-        <div className="expertise-visual" aria-label="Interactive Nudge subject matter expert network">
-          <svg className="expertise-lines" viewBox="0 0 700 430" aria-hidden="true">
-            {expertiseNodes.map((_, index) => {
-              const angle = (Math.PI * 2 * index) / expertiseNodes.length - Math.PI / 2;
-              const x = 350 + Math.cos(angle) * 235;
-              const y = 215 + Math.sin(angle) * 148;
-              return <line key={index} className={active === index ? "is-active" : ""} x1="350" y1="215" x2={x} y2={y} />;
+        <div className="expertise-visual" aria-label="Interactive Nudge subject matter expert constellation" onMouseLeave={() => setActive(null)}>
+          <svg className="expertise-lines" viewBox="0 0 900 560" aria-hidden="true">
+            {constellationNodes.map((_, index) => {
+              const angle = (Math.PI * 2 * index) / constellationNodes.length - Math.PI / 2;
+              const x = 450 + Math.cos(angle) * 330;
+              const y = 280 + Math.sin(angle) * 205;
+              return <line key={index} className={active === index ? "is-active" : ""} x1="450" y1="280" x2={x} y2={y} />;
             })}
           </svg>
-          <div className="expertise-center">
-            <Image src={handIcon} alt="" aria-hidden="true" />
+          <div className={`expertise-center ${active !== null ? "is-active" : ""}`}>
+            <span>nudge.</span>
           </div>
-          {expertiseNodes.map((item, index) => {
+          {constellationNodes.map((item, index) => {
             const Icon = item.icon;
             return (
               <button
@@ -47,10 +55,11 @@ export function ExpertiseNetwork() {
                 type="button"
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
+                onBlur={() => setActive(null)}
                 onClick={() => setActive(index)}
                 aria-pressed={active === index}
               >
-                <Icon aria-hidden="true" size={24} />
+                <Icon aria-hidden="true" size={22} />
                 <span>{item.label}</span>
               </button>
             );
@@ -61,10 +70,6 @@ export function ExpertiseNetwork() {
             Right time.
             <br />
             Aligned to your goals.
-          </div>
-          <div className="expertise-description" aria-live="polite">
-            <strong>{activeNode.label}</strong>
-            <p>{activeNode.description}</p>
           </div>
         </div>
       </div>
