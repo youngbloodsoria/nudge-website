@@ -21,12 +21,11 @@ import {
 } from "lucide-react";
 
 export const navItems = [
-  { label: "What We Do", href: "#what-we-do" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Our Work", href: "#work" },
-  { label: "How We Work", href: "#how-we-work" },
-  { label: "About", href: "#about" },
-  { label: "Insights", href: "#insights" },
+  { label: "What We Do", href: "/what-we-do" },
+  { label: "Our Work", href: "/work" },
+  { label: "How We Work", href: "/how-we-work" },
+  { label: "About", href: "/about" },
+  { label: "Insights", href: "/insights" },
 ];
 
 export const heroInputs = [
@@ -160,4 +159,59 @@ export const company = ["About Nudge", "Our Network", "Careers", "Insights", "Co
 export const contactMeta = [
   { title: "No obligation.", text: "Just a conversation about what's possible.", icon: ShieldCheck },
   { title: "Southern California", text: "Working with clients everywhere.", icon: MapPin },
+];
+export const services = [
+  { title: "Strategy & Growth", text: "Aligning vision with execution." },
+  { title: "Operations & Efficiency", text: "Building scalable, sustainable systems." },
+  { title: "Data & Analytics", text: "Turning insight into advantage." },
+  { title: "People & Change", text: "Empowering teams to thrive." },
+];
+
+export const industries = [
+  { title: "Healthcare", text: "Patient-first process improvement." },
+  { title: "Hospitality", text: "Guest experience and profitability." },
+  { title: "Technology", text: "Scaling platforms and teams." },
+  { title: "Real Estate", text: "Revenue and operations excellence." },
+  { title: "Consumer Products", text: "DTC, retail, and channel growth." },
+  { title: "Finance", text: "Risk-aware, ROI-driven decisions." },
+];
+export const team = [
+  {
+    name: "Alex Soria",
+    role: "Founder, Data Science & Data Operations",
+    text: "Data science professional and entrepreneur. Former Head of Data & Analytics at SEVENROOMS and VP of Data Science at Mindbody.",
+  },
+  {
+    name: "Nitin Jain",
+    role: "Founding Member, Data Engineering",
+    text: "Data engineer with over a decade of experience in requirements gathering, data extraction, and modern data platforms.",
+  },
+  {
+    name: "Nick Passavanti",
+    role: "Partner & Founding Member, Talent Strategy",
+    text: "Hiring leader from hyper-growth startups who helped grow an office from under 40 to over 400 people in one year.",
+  },
+  {
+    name: "Deepa Patel",
+    role: "Founding Member, Revenue Operations",
+    text: "Global business leader with 15+ years of experience, including Airbnb and Lyft, in growth, revenue operations, and organizational structure.",
+  },
+  {
+    name: "Torrie Gekas",
+    role: "Customer Service & Hospitality",
+    text: "Customer-facing leader who balances client happiness with revenue, from restaurant management to startups.",
+  },
+];
+
+export const articles = [
+  { title: "Garbage in, Garbage out.", date: "Sep 3, 2025", href: "https://www.nudgeadvisors.com/blog/garbage-in-garbage-out" },
+  { title: "The GTM Hiring Crisis: Why Companies Are Struggling to Fill Revenue-Driving Roles", date: "Jan 21, 2025", href: "https://www.nudgeadvisors.com/blog/knhtzlbngjqyrj5g40kqw7qtulpzal" },
+  { title: "Transform Your Hiring Strategy: The Ultimate ROI with a Talent Acquisition Advisor", date: "Dec 7, 2024", href: "https://www.nudgeadvisors.com/blog/transform-your-hiring-strategy-the-ultimate-roi-with-a-talent-acquisition-advisor" },
+  { title: "Rethinking Naming Standards in the Tech Industry", date: "Oct 22, 2024", href: "https://www.nudgeadvisors.com/blog/qdfqhaf9zb36hfvn6rd5m5gnpvc3tg" },
+  { title: "Embracing the Complexity of Data Science", date: "Oct 3, 2024", href: "https://www.nudgeadvisors.com/blog/embracing-the-complexity-of-data-science-navigating-the-era-of-accessibility" },
+  { title: "How to Seamlessly Integrate AI into Your Product", date: "Jul 1, 2024", href: "https://www.nudgeadvisors.com/blog/how-to-seamlessly-integrate-ai-into-your-product" },
+  { title: "Unlocking Agility: Embracing Data Mesh", date: "Jun 10, 2024", href: "https://www.nudgeadvisors.com/blog/2019/3/11/boundaries-8kpr8" },
+  { title: "The Evolution of Data Management", date: "May 6, 2024", href: "https://www.nudgeadvisors.com/blog/2019/3/11/datagoverance" },
+  { title: "Unlocking Growth: Transitioning to a RevOps Framework", date: "Apr 19, 2024", href: "https://www.nudgeadvisors.com/blog/2019/3/11/revops" },
+  { title: "5 Key Considerations When Building Your MVP", date: "Apr 23, 2019", href: "https://www.nudgeadvisors.com/blog/2019/3/11/okay-to-fail-yhhs4" },
 ];
